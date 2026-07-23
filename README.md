@@ -120,6 +120,21 @@ console.groq.com/keys, Anthropic keys at console.anthropic.com.
 
 ---
 
+## Screenshots
+
+All captured from the running application with live backends — the browser demo,
+the Streamlit control panel and the Flask API all served locally.
+
+| | |
+|---|---|
+| ![browser demo](docs/screenshots/1_web_demo.png) | **Browser demo** mid-run: pipeline waterfall, LEDs, live counters. 358 fetches classified, 100% agreement, 105 µs/inference in-browser. |
+| ![analyzer](docs/screenshots/2_analyzer.png) | **Hazard analyzer**: assembles your code, labels it with the pipeline model, classifies each fetch, and flags where the network disagrees. |
+| ![performance](docs/screenshots/3_performance.png) | **Performance**: held-in vs cross-workload accuracy side by side, ablation, confusion matrix, measured vs estimated latency. |
+| ![code generator](docs/screenshots/4_codegen.png) | **Code generator**: emits a hazard pattern, then analyses what it generated so the annotations are verified. |
+| ![model card](docs/screenshots/5_modelcard.png) | **Model card**: architecture, limitations, and what the model is not suitable for. |
+
+---
+
 ## Push it to GitHub
 
 ```bash
