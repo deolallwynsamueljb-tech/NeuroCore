@@ -1,0 +1,263 @@
+{
+  "E1_ablation": {
+    "A_naive": {
+      "LogReg": {
+        "accuracy": 0.9991818033055146,
+        "macro_f1": 0.999264305983933,
+        "per_class_f1": {
+          "NORMAL": 1.0,
+          "DATA": 0.998953317981997,
+          "CONTROL": 0.9981039059537353,
+          "STRUCTURAL": 1.0
+        }
+      },
+      "DecisionTree": {
+        "accuracy": 0.9993454426444117,
+        "macro_f1": 0.9994115447086328,
+        "per_class_f1": {
+          "NORMAL": 1.0,
+          "DATA": 0.9991624790619765,
+          "CONTROL": 0.9984836997725549,
+          "STRUCTURAL": 1.0
+        }
+      },
+      "MLP": {
+        "accuracy": 0.9991818033055146,
+        "macro_f1": 0.999264305983933,
+        "per_class_f1": {
+          "NORMAL": 1.0,
+          "DATA": 0.998953317981997,
+          "CONTROL": 0.9981039059537353,
+          "STRUCTURAL": 1.0
+        }
+      }
+    },
+    "B_static": {
+      "LogReg": {
+        "accuracy": 0.9718540337097038,
+        "macro_f1": 0.9683677326096981,
+        "per_class_f1": {
+          "NORMAL": 0.9783795588556453,
+          "DATA": 0.9852666528325379,
+          "CONTROL": 0.9350348027842227,
+          "STRUCTURAL": 0.9747899159663865
+        }
+      },
+      "DecisionTree": {
+        "accuracy": 0.9716903943708067,
+        "macro_f1": 0.9681406335729386,
+        "per_class_f1": {
+          "NORMAL": 0.9781277340332458,
+          "DATA": 0.9856935517312876,
+          "CONTROL": 0.9339513325608343,
+          "STRUCTURAL": 0.9747899159663865
+        }
+      },
+      "MLP": {
+        "accuracy": 0.970054000981836,
+        "macro_f1": 0.9543154112918325,
+        "per_class_f1": {
+          "NORMAL": 0.9792349726775956,
+          "DATA": 0.985973597359736,
+          "CONTROL": 0.927810650887574,
+          "STRUCTURAL": 0.9242424242424242
+        }
+      }
+    },
+    "C_static_bru": {
+      "LogReg": {
+        "accuracy": 0.9993454426444117,
+        "macro_f1": 0.9995315370916057,
+        "per_class_f1": {
+          "NORMAL": 0.9993431136413401,
+          "DATA": 0.9991628296358309,
+          "CONTROL": 0.9996202050892518,
+          "STRUCTURAL": 1.0
+        }
+      },
+      "DecisionTree": {
+        "accuracy": 0.9991818033055146,
+        "macro_f1": 0.9993843225923402,
+        "per_class_f1": {
+          "NORMAL": 0.9993425378040762,
+          "DATA": 0.9989546309847376,
+          "CONTROL": 0.9992401215805471,
+          "STRUCTURAL": 1.0
+        }
+      },
+      "MLP": {
+        "accuracy": 0.9998363606611029,
+        "macro_f1": 0.9998527609564793,
+        "per_class_f1": {
+          "NORMAL": 1.0,
+          "DATA": 0.999790838736666,
+          "CONTROL": 0.9996202050892518,
+          "STRUCTURAL": 1.0
+        }
+      }
+    }
+  },
+  "E1_classification_report": {
+    "NORMAL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2282.0
+    },
+    "DATA": {
+      "precision": 0.999581764951903,
+      "recall": 1.0,
+      "f1-score": 0.999790838736666,
+      "support": 2390.0
+    },
+    "CONTROL": {
+      "precision": 1.0,
+      "recall": 0.9992406985573272,
+      "f1-score": 0.9996202050892518,
+      "support": 1317.0
+    },
+    "STRUCTURAL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 122.0
+    },
+    "accuracy": 0.9998363606611029,
+    "macro avg": {
+      "precision": 0.9998954412379757,
+      "recall": 0.9998101746393318,
+      "f1-score": 0.9998527609564793,
+      "support": 6111.0
+    },
+    "weighted avg": {
+      "precision": 0.9998364291008096,
+      "recall": 0.9998363606611029,
+      "f1-score": 0.9998363466999143,
+      "support": 6111.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      2282,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2390,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1316,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      122
+    ]
+  ],
+  "E2_leave_one_program_out": {
+    "per_program": {
+      "01_bubble_sort": {
+        "accuracy": 0.7962264150943397,
+        "macro_f1": 0.6271067116251204,
+        "per_class_f1": {
+          "NORMAL": 0.8589341692789969,
+          "DATA": 0.8506588579795022,
+          "CONTROL": 0.7988338192419825,
+          "STRUCTURAL": 0.0
+        }
+      },
+      "02_fibonacci": {
+        "accuracy": 0.8910081743869209,
+        "macro_f1": 0.660410542802614,
+        "per_class_f1": {
+          "NORMAL": 0.8913043478260869,
+          "DATA": 0.9969040247678018,
+          "CONTROL": 0.09302325581395349,
+          "STRUCTURAL": 0.0
+        }
+      },
+      "03_dot_product": {
+        "accuracy": 0.9012345679012346,
+        "macro_f1": 0.6707920792079208,
+        "per_class_f1": {
+          "NORMAL": 0.6831683168316832,
+          "DATA": 1.0,
+          "CONTROL": 1.0,
+          "STRUCTURAL": 0.0
+        }
+      },
+      "04_matmul": {
+        "accuracy": 0.6787709497206704,
+        "macro_f1": 0.6567913929542077,
+        "per_class_f1": {
+          "NORMAL": 0.5277777777777778,
+          "DATA": 0.7707758960220559,
+          "CONTROL": 0.3286118980169972,
+          "STRUCTURAL": 1.0
+        }
+      },
+      "05_gcd_euclid": {
+        "accuracy": 0.8112094395280236,
+        "macro_f1": 0.5937240536042127,
+        "per_class_f1": {
+          "NORMAL": 0.786074672048436,
+          "DATA": 0.6417910447761194,
+          "CONTROL": 0.9470304975922953,
+          "STRUCTURAL": 0.0
+        }
+      },
+      "06_memcpy_checksum": {
+        "accuracy": 0.8012422360248447,
+        "macro_f1": 0.7997739220979123,
+        "per_class_f1": {
+          "NORMAL": 0.6751269035532995,
+          "DATA": 0.8573021181716833,
+          "CONTROL": 1.0,
+          "STRUCTURAL": 0.6666666666666666
+        }
+      },
+      "07_factorial_recursive": {
+        "accuracy": 0.7076023391812866,
+        "macro_f1": 0.5344291580013865,
+        "per_class_f1": {
+          "NORMAL": 0.9022556390977443,
+          "DATA": 0.5333333333333333,
+          "CONTROL": 0.7021276595744681,
+          "STRUCTURAL": 0.0
+        }
+      },
+      "08_popcount": {
+        "accuracy": 0.7826881888941127,
+        "macro_f1": 0.8088769922624076,
+        "per_class_f1": {
+          "NORMAL": 0.6836158192090396,
+          "DATA": 0.7583923800673713,
+          "CONTROL": 0.9846227775108121,
+          "STRUCTURAL": 0.0
+        }
+      }
+    },
+    "mean_accuracy": 0.7962477888414292,
+    "mean_macro_f1": 0.6689881065694727
+  },
+  "E3_deployment": {
+    "parameters": 3892,
+    "macs_per_inference": 3840,
+    "tflite_float32_bytes": 17800,
+    "tflite_int8_bytes": 7848,
+    "float32_accuracy": 0.9998363606611029,
+    "int8_accuracy": 0.9998363606611029,
+    "measured_host_latency_us": 2.546372000097108,
+    "estimated_mcu_latency_us_240mhz": 48.0,
+    "estimated_mcu_latency_us_80mhz": 144.0,
+    "measurement_note": "MCU latency is an analytical estimate from MAC count; it has NOT been measured on silicon."
+  }
+}

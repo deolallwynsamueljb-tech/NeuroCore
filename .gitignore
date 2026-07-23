@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.DS_Store
+results/_e1.pkl
+results/_e2.pkl
+docs/slide-*.jpg
+docs/*.pdf

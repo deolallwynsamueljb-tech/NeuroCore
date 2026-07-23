@@ -1,0 +1,14 @@
+# Fails the build if the browser inference path drifts from the Python one.
+name: Parity check
+
+on: [push, pull_request]
+
+jobs:
+  web-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node tools/check_web_parity.js
