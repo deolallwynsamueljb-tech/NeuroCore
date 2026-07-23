@@ -1,0 +1,6 @@
+# App layer only — no TensorFlow needed; inference runs in numpy.
+streamlit>=1.30
+flask>=3.0
+flask-cors>=4.0
+numpy>=1.26
+pandas>=2.0

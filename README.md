@@ -71,6 +71,55 @@ so the demo cannot silently drift from the model that produced the numbers above
 
 ---
 
+## Control panel — Streamlit app and REST API
+
+Six views, backed by the real model. Nothing on screen is a placeholder metric:
+every number is read from `results/metrics.json` or computed live by the network.
+
+| View | What it does |
+|---|---|
+| Hazard analyzer | paste RISC-V assembly → assembles it, runs the five-stage pipeline model for ground truth, classifies every fetch, reports where the network and the model disagree |
+| Performance | the measured results, with the held-in and cross-workload figures side by side |
+| Assistant | LLM chat, grounded in `metrics.json` and instructed to refuse figures that were never measured |
+| Learning | static reference notes on the hazard classes and quantization — no key needed |
+| Code generator | emits hazard patterns, then analyses what it generated so the annotations are checked rather than asserted |
+| Model card | architecture, limitations, and what the model is *not* suitable for |
+
+```bash
+pip install -r requirements-app.txt
+streamlit run app/streamlit_app.py      # http://localhost:8501
+python3 app/api.py                      # http://127.0.0.1:5000
+```
+
+The app needs no TensorFlow — the forward pass runs in numpy from `web/model.json`.
+
+### API
+
+```bash
+curl -X POST localhost:5000/api/analyze -H 'Content-Type: application/json' \
+  -d '{"instructions":"add x1, x2, x3\nsub x4, x1, x5\nlw x6, 0(x4)"}'
+```
+
+`/api/health` · `/api/metrics` · `/api/analyze` · `/api/predict` · `/api/chat`
+
+Every endpoint computes its answer. There are no mocked constants.
+
+### The assistant key
+
+```bash
+cp .env.example .env        # then fill in ONE of the two keys
+export GROQ_API_KEY=...     # or ANTHROPIC_API_KEY
+```
+
+Keys are read from the environment (or `.streamlit/secrets.toml`) and never
+appear in any file. `.env` and `secrets.toml` are gitignored.
+
+**If a key has ever been pasted into a chat, a commit, an issue or a screenshot,
+treat it as public and rotate it immediately.** Groq keys are rotated at
+console.groq.com/keys, Anthropic keys at console.anthropic.com.
+
+---
+
 ## Push it to GitHub
 
 ```bash
@@ -113,6 +162,7 @@ neurohazard/
 │   ├── stream_trace.py         UART feed for the hardware demo
 │   ├── check_parity.py         verifies C and Python feature encoders agree
 │   └── check_web_parity.js     verifies the browser runs the evaluated model
+├── app/                        Streamlit control panel + Flask REST API
 ├── web/                        browser demo (index.html + exported weights)
 ├── results/                    traces, model, plots, metrics.json
 └── docs/

@@ -51,6 +51,11 @@ def main():
         json.dump({"arch": [102, 32, 16, 4], "layers": layers}, f, separators=(",", ":"))
         f.write(";\nif (typeof module !== 'undefined') module.exports = { NH_MODEL };\n")
 
+    # same payload as plain JSON, so the Python app can run the forward pass
+    # in numpy without pulling in TensorFlow
+    with open(os.path.join(WEB, "model.json"), "w") as f:
+        json.dump({"arch": [102, 32, 16, 4], "layers": layers}, f, separators=(",", ":"))
+
     df_all = pd.read_csv(os.path.join(RES, "traces.csv"))
     programs, parity_rows = {}, []
     for p in sorted(df_all["program"].unique()):
@@ -83,7 +88,7 @@ def main():
     with open(os.path.join(WEB, "parity.json"), "w") as f:
         json.dump(parity_rows, f, separators=(",", ":"))
 
-    for n in ("model.js", "traces.js", "parity.json"):
+    for n in ("model.js", "model.json", "traces.js", "parity.json"):
         print(f"  web/{n:<12} {os.path.getsize(os.path.join(WEB, n))/1024:8.1f} KB")
     print(f"\n{len(programs)} workloads x {PER_PROGRAM} fetches, "
           f"{len(parity_rows)} parity reference vectors")

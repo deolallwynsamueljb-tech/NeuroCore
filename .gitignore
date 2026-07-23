@@ -8,3 +8,7 @@ results/_e1.pkl
 results/_e2.pkl
 docs/slide-*.jpg
 docs/*.pdf
+
+# secrets
+.env
+.streamlit/secrets.toml
